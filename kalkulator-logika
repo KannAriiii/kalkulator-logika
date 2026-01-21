@@ -1,0 +1,149 @@
+<?php
+$hasil = "";
+
+if (isset($_POST['hitung'])) {
+    $angkasatu = $_POST['angka1'];
+    $angkadua = $_POST['angka2'];
+    $hitung = $_POST['operator'];
+
+    if ($hitung == "tambah") {
+        $hasil = $angkasatu + $angkadua;
+
+    } else if ($hitung == "kurang") {
+        $hasil = $angkasatu - $angkadua;
+
+    } else if ($hitung == "kali") {
+        $hasil = $angkasatu * $angkadua;
+
+    } else if ($hitung == "bagi") {
+        if ($angkadua == 0) {
+            $hasil = "Error: Tidak bisa dibagi 0";
+        } else {
+            $hasil = $angkasatu / $angkadua;
+        }
+
+    } else if ($hitung == "modulus") {
+        if ($angkadua == 0) {
+            $hasil = "Error: Modulus dengan 0";
+        } else {
+            $hasil = $angkasatu % $angkadua;
+        }
+
+    } else {
+        $hasil = "Operasi tidak valid";
+    }
+}
+?>
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Kalkulator Sederhana</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #e058be, #764ba2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+}
+
+.card {
+    background: white;
+    width: 360px;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(183, 69, 218, 0.25);
+    animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(15px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    font-size: 15px;
+}
+
+input:focus, select:focus {
+    border-color: #667eea;
+    outline: none;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(135deg, #de5ec2, #764ba2);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.02);
+    opacity: 0.9;
+}
+
+.hasil {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 10px;
+    background: #f0f4ff;
+    font-weight: bold;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Kalkulator Sederhana</h2>
+
+    <form method="POST">
+        <input type="number" name="angka1" placeholder="Angka pertama" required>
+        <input type="number" name="angka2" placeholder="Angka kedua" required>
+
+        <select name="operator" required>
+            <option value="">Pilih Operasi Hitung</option>
+            <option value="tambah">➕</option>
+            <option value="kurang">➖</option>
+            <option value="kali">✖</option>
+            <option value="bagi">➗</option>
+            <option value="modulus">％</option>
+        </select>
+
+        <button type="submit" name="hitung">Hitung</button>
+    </form>
+
+    <?php if ($hasil !== "") { ?>
+        <div class="hasil">
+            Hasil: <?php echo $hasil; ?>
+        </div>
+    <?php } ?>
+</div>
+
+</body>
+</html>
